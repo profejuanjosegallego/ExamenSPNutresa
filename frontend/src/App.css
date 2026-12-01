@@ -1,0 +1,108 @@
+.contenedor {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+}
+
+.pestanas {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 4px;
+  background: #4a5bd4;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #3947b0;
+}
+
+.pestanas button {
+  background: #ccc;
+  color: #222;
+}
+
+.pestanas button.activa {
+  background: #4a5bd4;
+  color: white;
+}
+
+button.peligro {
+  background: #c93a3a;
+}
+
+button.secundario {
+  background: #777;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-bottom: 20px;
+}
+
+th,
+td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+th {
+  background: #e8e8f0;
+}
+
+td button {
+  margin-right: 4px;
+}
+
+form {
+  background: white;
+  padding: 16px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: bold;
+}
+
+label.casilla {
+  flex-direction: row;
+  align-items: center;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+  padding: 6px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+.botones {
+  display: flex;
+  gap: 8px;
+}
+
+.mensaje {
+  color: #b00020;
+  font-weight: bold;
+}
