@@ -229,3 +229,7 @@ npm run dev
 
 ---
 
+## Datos del estudiante
+
+- **Nombre completo:** Juan Camilo Valencia Estrada
+- **Documento:** 1021803053

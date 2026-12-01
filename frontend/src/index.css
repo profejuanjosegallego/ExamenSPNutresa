@@ -1,0 +1,84 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  background: #f4f4f8;
+  color: #222;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+nav {
+  margin-bottom: 1rem;
+}
+
+button {
+  padding: 0.4rem 0.9rem;
+  margin-right: 0.4rem;
+  border: none;
+  border-radius: 6px;
+  background: #3b5bdb;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.secundario {
+  background: #868e96;
+}
+
+button.peligro {
+  background: #e03131;
+}
+
+nav button {
+  background: #adb5bd;
+}
+
+nav button.activo {
+  background: #3b5bdb;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+input,
+select {
+  padding: 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+}
+
+th,
+td {
+  padding: 0.6rem;
+  border-bottom: 1px solid #e9ecef;
+  text-align: left;
+}
+
+th {
+  background: #e7ecff;
+}
+
+.error {
+  background: #ffe3e3;
+  color: #c92a2a;
+  padding: 0.6rem;
+  border-radius: 6px;
+}
