@@ -30,6 +30,8 @@ public class EditorialService {
     }
 
     public Editorial crear(Editorial editorial) {
+        // Ignorar id recibido
+        editorial.setId(null);
         return editorialRepository.save(editorial);
     }
 

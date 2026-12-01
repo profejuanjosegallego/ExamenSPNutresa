@@ -32,6 +32,8 @@ public class ComicService {
 
     // Validar editorial
     public Optional<Comic> crear(Comic comic) {
+        // Ignorar id recibido
+        comic.setId(null);
         Optional<Editorial> editorial = buscarEditorial(comic);
         if (editorial.isEmpty()) {
             return Optional.empty();

@@ -39,7 +39,7 @@ public class ComicController {
     }
 
     @PostMapping
-    public ResponseEntity<?> crear(@RequestBody Comic comic) {
+    public ResponseEntity<Object> crear(@RequestBody Comic comic) {
         Optional<Comic> creado = comicService.crear(comic);
         if (creado.isEmpty()) {
             return ResponseEntity.badRequest().body(EDITORIAL_NO_EXISTE);
@@ -48,7 +48,7 @@ public class ComicController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> actualizar(@PathVariable UUID id, @RequestBody Comic comic) {
+    public ResponseEntity<Object> actualizar(@PathVariable UUID id, @RequestBody Comic comic) {
         // 404 / 400
         if (comicService.buscarPorId(id).isEmpty()) {
             return ResponseEntity.notFound().build();

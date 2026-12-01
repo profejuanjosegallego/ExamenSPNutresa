@@ -142,7 +142,63 @@ class ControladoresTest {
                 .andExpect(content().string(MENSAJE_409));
     }
 
+    @Test
+    void crearEditorialIgnoraUnIdInventado() throws Exception {
+        UUID inventado = UUID.randomUUID();
+        String json = "{\"id\":\"" + inventado + "\",\"nombre\":\"DC Comics\"}";
+
+        mockMvc.perform(post("/api/editoriales")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value(org.hamcrest.Matchers.not(inventado.toString())));
+    }
+
+    @Test
+    void crearEditorialConIdExistenteNoSobrescribeLaOriginal() throws Exception {
+        Editorial original = crearEditorial("DC Comics");
+        String json = "{\"id\":\"" + original.getId() + "\",\"nombre\":\"Otra\"}";
+
+        mockMvc.perform(post("/api/editoriales")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isCreated());
+
+        mockMvc.perform(get("/api/editoriales/" + original.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.nombre").value("DC Comics"));
+    }
+
     // Cómics
+
+    @Test
+    void crearComicIgnoraUnIdInventado() throws Exception {
+        Editorial editorial = crearEditorial("DC Comics");
+        UUID inventado = UUID.randomUUID();
+        String json = "{\"id\":\"" + inventado + "\",\"titulo\":\"Batman\",\"editorial\":{\"id\":\"" + editorial.getId() + "\"}}";
+
+        mockMvc.perform(post("/api/comics")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value(org.hamcrest.Matchers.not(inventado.toString())));
+    }
+
+    @Test
+    void crearComicConIdExistenteNoSobrescribeElOriginal() throws Exception {
+        Editorial editorial = crearEditorial("DC Comics");
+        Comic original = crearComic("Batman", editorial);
+        String json = "{\"id\":\"" + original.getId() + "\",\"titulo\":\"Otro\",\"editorial\":{\"id\":\"" + editorial.getId() + "\"}}";
+
+        mockMvc.perform(post("/api/comics")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isCreated());
+
+        mockMvc.perform(get("/api/comics/" + original.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.titulo").value("Batman"));
+    }
 
     @Test
     void listarComicsDevuelve200ConNombreDeEditorialYFecha() throws Exception {
