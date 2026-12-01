@@ -1,10 +1,2 @@
-/**
- * CAPA REPOSITORIO
- *
- * Aquí van las interfaces que extienden JpaRepository<Entidad, UUID>:
- *  - EditorialRepository
- *  - ComicRepository
- *
- * TODO: crear aquí tus dos repositorios.
- */
+// Capa repositorio
 package com.nutresa.comics.repository;
