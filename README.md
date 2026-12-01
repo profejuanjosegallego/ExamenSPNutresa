@@ -217,10 +217,12 @@ npm run dev
 4. Completa la sección **Datos del estudiante** al final de este README.
 5. Envía el **link de tu repositorio** al docente antes de la fecha límite.
 
-## Datos del estudiante
+## Datos de los participantes
 
-- **Nombre completo:** Pendiente de completar.
-- **Curso/Grupo:** Pendiente de completar.
+- **Participantes:**
+  - Carlos Duvan Tique Marin
+  - Daniel Acevedo Yepes
+  - Cristian Camilo Cruz Osorio (líder del repositorio)
 
 ---
 
