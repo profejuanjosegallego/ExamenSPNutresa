@@ -229,3 +229,87 @@ npm run dev
 
 ---
 
+
+# 📦 Entrega del examen
+
+## 👤 Datos del estudiante
+
+| Campo | Valor |
+|-------|-------|
+| Estudiante | Santiago Padilla Valencia |
+| Modalidad | Individual |
+| Código | _(pendiente)_ |
+| Link del repositorio | https://github.com/Santiago95X/ExamenSPNutresa |
+
+---
+
+## ▶️ Cómo ejecutar el proyecto (para revisión)
+
+**Opción rápida (Windows):** doble clic en **`iniciar.bat`**. Arranca la API, instala las dependencias del front la primera vez, arranca el front y abre el navegador en `http://localhost:5173`.
+En Linux/Mac: `./iniciar.sh`.
+
+**Opción manual** (dos terminales):
+
+```bash
+# Terminal 1 — API (http://localhost:8080)
+mvnw.cmd spring-boot:run        # Windows
+./mvnw spring-boot:run          # Linux / Mac
+
+# Terminal 2 — Front (http://localhost:5173)
+cd frontend
+npm install                     # solo la primera vez
+npm run dev
+```
+
+- La API **arranca con datos de ejemplo** (5 editoriales y 25 cómics, incluidas las primeras apariciones de los personajes con su precio de portada original) desde `src/main/resources/data.sql`, así no aparece vacía aunque H2 sea en memoria.
+- Si el front se abre con la API apagada, muestra un aviso con el comando para encenderla y **se reconecta solo** cuando la API arranca.
+- Consola H2: `http://localhost:8080/h2-console` (JDBC URL `jdbc:h2:mem:comicsdb`, usuario `sa`, sin contraseña).
+
+---
+
+## ✅ Cumplimiento de la rúbrica
+
+| Criterio | Dónde está |
+|----------|-----------|
+| **Modelo**: `Editorial` y `Comic` con `id` UUID y sus 5 atributos | [`model/Editorial.java`](src/main/java/com/nutresa/comics/model/Editorial.java), [`model/Comic.java`](src/main/java/com/nutresa/comics/model/Comic.java) |
+| **Relación 1:N** sin recursión en el JSON | `@OneToMany(mappedBy = "editorial")` + `@JsonIgnore` en `Editorial.comics`; `@ManyToOne` + `@JoinColumn(name = "editorial_id")` en `Comic.editorial` |
+| **Repositorio** y **Servicio** separados, inyección por constructor | [`repository/`](src/main/java/com/nutresa/comics/repository), [`service/`](src/main/java/com/nutresa/comics/service) |
+| **Controlador**: CRUD, rutas REST, códigos HTTP | [`controller/`](src/main/java/com/nutresa/comics/controller): 200, 201, 204 y 404. El controlador solo usa el servicio. CORS con `@CrossOrigin("http://localhost:5173")` |
+| **Front React**: listar, crear, editar y eliminar ambas entidades | [`frontend/src/components/Editoriales.jsx`](frontend/src/components/Editoriales.jsx), [`Comics.jsx`](frontend/src/components/Comics.jsx) |
+| **Front React**: `<select>` de editorial en el formulario de cómic | `Comics.jsx`: el select carga las editoriales desde `GET /api/editoriales` |
+| **Tabla de cómics con el nombre de la editorial** | Columna "Editorial" en `Comics.jsx` |
+| **Commits frecuentes** | Un commit por capa y por funcionalidad (`git log`) |
+| **Evidencias** | Carpeta [`evidencias/`](evidencias) |
+
+### Validaciones adicionales (más allá de lo mínimo)
+
+| Caso | Respuesta |
+|------|-----------|
+| Crear/editar un cómic con una editorial que no existe | `400 Bad Request` con `{ "error": "No existe la editorial con id ..." }` |
+| Eliminar una editorial que todavía tiene cómics | `409 Conflict` con `{ "error": "No se puede eliminar la editorial porque tiene cómics asociados" }` (en vez de un 500 por la llave foránea) |
+| El cliente envía un `id` al crear | Se ignora: el id siempre lo genera la base de datos |
+
+---
+
+## 🖼️ Evidencias
+
+| Archivo | Qué muestra |
+|---------|-------------|
+| [`01-pruebas-endpoints.md`](evidencias/01-pruebas-endpoints.md) | Las 10 rutas del examen y los casos 404/400/409: **17 de 17 pruebas con el código esperado**, con cada petición y su respuesta JSON, y la verificación de CORS |
+| `02-editoriales-listado.jpg` | Listado de editoriales |
+| `03-editorial-crear-formulario.jpg` → `04-editorial-creada.jpg` | Creación de una editorial |
+| `05-editorial-editar.jpg` | Edición de una editorial |
+| `06-editorial-eliminar-confirmacion.jpg` → `07-editorial-eliminada.jpg` | Eliminación con confirmación |
+| `08-comics-listado.jpg` | Listado de cómics con el nombre de su editorial |
+| `09-comic-crear-con-select-editorial.jpg` → `10-comic-creado.jpg` | Creación de un cómic usando el `<select>` de editoriales |
+| `11-comic-editar.jpg` | Edición de un cómic |
+| `12-comic-eliminar-confirmacion.jpg` | Eliminación de un cómic con confirmación |
+| `13-aviso-api-apagada.jpg` | Aviso que muestra el front si la API no está encendida |
+
+---
+
+## ✨ Extras (no hacen parte de la rúbrica)
+
+- Diseño con tema "Protocolo Día del Juicio": fondo animado, estadísticas del catálogo, buscadores y filtros.
+- Pestaña **Personajes** de *Avengers: Doomsday*: buscador, ficha con biografía, primera aparición en cómics (año y precio de portada) y botón para agregar ese cómic al catálogo usando la API.
+- Las fotos son de los actores, tomadas de Wikimedia Commons con licencias libres (el crédito aparece en cada ficha). No se usan imágenes ni logos oficiales de Marvel.

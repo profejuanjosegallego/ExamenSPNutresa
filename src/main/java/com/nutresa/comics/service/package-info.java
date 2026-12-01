@@ -6,6 +6,6 @@
  *
  * Métodos mínimos por entidad: listar, buscarPorId, crear, actualizar, eliminar.
  *
- * TODO: crear aquí EditorialService y ComicService.
+ * Hecho: EditorialService y ComicService, con inyección por constructor.
  */
 package com.nutresa.comics.service;

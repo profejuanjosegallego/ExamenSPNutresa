@@ -10,6 +10,7 @@
  * Recuerda habilitar CORS para que el front en React pueda consumir la API
  * (por ejemplo: @CrossOrigin(origins = "http://localhost:5173")).
  *
- * TODO: crear aquí tus dos controladores.
+ * Hecho: EditorialController y ComicController (CRUD completo, códigos 200/201/204/404,
+ *        400 si la editorial del cómic no existe y 409 si se borra una editorial con cómics).
  */
 package com.nutresa.comics.controller;

@@ -11,6 +11,6 @@
  *     private UUID id;
  * + los 5 atributos indicados en el README.
  *
- * TODO: crear aquí Editorial.java y Comic.java
+ * Hecho: Editorial.java y Comic.java. La recursión JSON se evita con @JsonIgnore en Editorial.comics.
  */
 package com.nutresa.comics.model;

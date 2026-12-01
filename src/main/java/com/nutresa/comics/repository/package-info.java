@@ -5,6 +5,6 @@
  *  - EditorialRepository
  *  - ComicRepository
  *
- * TODO: crear aquí tus dos repositorios.
+ * Hecho: EditorialRepository y ComicRepository (más existsByEditorialId en ComicRepository).
  */
 package com.nutresa.comics.repository;
