@@ -229,3 +229,10 @@ npm run dev
 
 ---
 
+## 🧑‍🎓 Datos de los estudiantes
+
+- **Integrantes:**
+  - Jose David Correa Builes
+  - Jose David Valencia
+  - Jose Manuel Botero
+- **Link del repositorio:** https://github.com/wurst-jpg/ExamenSPNutresa
