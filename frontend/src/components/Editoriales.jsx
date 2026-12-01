@@ -20,6 +20,10 @@ function Editoriales() {
   async function cargarEditoriales() {
     try {
       const respuesta = await fetch(API_URL + "/editoriales");
+      if (!respuesta.ok) {
+        setMensaje("No se pudo cargar la lista");
+        return;
+      }
       const datos = await respuesta.json();
       setEditoriales(datos);
     } catch {
@@ -77,7 +81,13 @@ function Editoriales() {
         cancelar();
         cargarEditoriales();
       } else {
-        setMensaje(await respuesta.text());
+        // Errores
+        const texto = await respuesta.text();
+        if ((respuesta.status === 400 || respuesta.status === 409) && texto !== "" && !texto.startsWith("{")) {
+          setMensaje(texto);
+        } else {
+          setMensaje("No se pudo guardar");
+        }
       }
     } catch {
       setMensaje("No se pudo conectar con el servidor");
@@ -88,11 +98,11 @@ function Editoriales() {
   function editar(editorial) {
     setEditandoId(editorial.id);
     setFormulario({
-      nombre: editorial.nombre,
-      paisOrigen: editorial.paisOrigen,
-      anioFundacion: editorial.anioFundacion,
-      sitioWeb: editorial.sitioWeb,
-      activa: editorial.activa,
+      nombre: editorial.nombre ?? "",
+      paisOrigen: editorial.paisOrigen ?? "",
+      anioFundacion: editorial.anioFundacion ?? "",
+      sitioWeb: editorial.sitioWeb ?? "",
+      activa: editorial.activa ?? false,
     });
     setMensaje("");
   }
@@ -117,6 +127,7 @@ function Editoriales() {
         // Errores
         setMensaje(await respuesta.text());
       } else if (respuesta.ok) {
+        if (editandoId === editorial.id) cancelar();
         cargarEditoriales();
       } else {
         setMensaje("No se pudo eliminar la editorial");
@@ -174,7 +185,7 @@ function Editoriales() {
         </label>
         <label>
           Año de fundación
-          <input type="number" name="anioFundacion" value={formulario.anioFundacion} onChange={cambiarCampo} />
+          <input type="number" required name="anioFundacion" value={formulario.anioFundacion} onChange={cambiarCampo} />
         </label>
         <label>
           Sitio web

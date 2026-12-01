@@ -22,6 +22,10 @@ function Comics() {
   async function cargarComics() {
     try {
       const respuesta = await fetch(API_URL + "/comics");
+      if (!respuesta.ok) {
+        setMensaje("No se pudo cargar la lista");
+        return;
+      }
       const datos = await respuesta.json();
       setComics(datos);
     } catch {
@@ -33,6 +37,10 @@ function Comics() {
   async function cargarEditoriales() {
     try {
       const respuesta = await fetch(API_URL + "/editoriales");
+      if (!respuesta.ok) {
+        setMensaje("No se pudo cargar la lista");
+        return;
+      }
       const datos = await respuesta.json();
       setEditoriales(datos);
     } catch {
@@ -97,7 +105,12 @@ function Comics() {
         cargarComics();
       } else {
         // Errores
-        setMensaje(await respuesta.text());
+        const texto = await respuesta.text();
+        if ((respuesta.status === 400 || respuesta.status === 409) && texto !== "" && !texto.startsWith("{")) {
+          setMensaje(texto);
+        } else {
+          setMensaje("No se pudo guardar");
+        }
       }
     } catch {
       setMensaje("No se pudo conectar con el servidor");
@@ -108,11 +121,11 @@ function Comics() {
   function editar(comic) {
     setEditandoId(comic.id);
     setFormulario({
-      titulo: comic.titulo,
-      numeroEdicion: comic.numeroEdicion,
-      fechaPublicacion: comic.fechaPublicacion,
-      precio: comic.precio,
-      esPrimeraEdicion: comic.esPrimeraEdicion,
+      titulo: comic.titulo ?? "",
+      numeroEdicion: comic.numeroEdicion ?? "",
+      fechaPublicacion: comic.fechaPublicacion ?? "",
+      precio: comic.precio ?? "",
+      esPrimeraEdicion: comic.esPrimeraEdicion ?? false,
       editorialId: comic.editorial ? comic.editorial.id : "",
     });
     setMensaje("");
@@ -135,6 +148,7 @@ function Comics() {
         method: "DELETE",
       });
       if (respuesta.ok) {
+        if (editandoId === comic.id) cancelar();
         cargarComics();
       } else {
         setMensaje("No se pudo eliminar el cómic");
@@ -190,15 +204,15 @@ function Comics() {
         </label>
         <label>
           Número de edición
-          <input type="number" name="numeroEdicion" value={formulario.numeroEdicion} onChange={cambiarCampo} />
+          <input type="number" required name="numeroEdicion" value={formulario.numeroEdicion} onChange={cambiarCampo} />
         </label>
         <label>
           Fecha de publicación
-          <input type="date" name="fechaPublicacion" value={formulario.fechaPublicacion} onChange={cambiarCampo} />
+          <input type="date" required name="fechaPublicacion" value={formulario.fechaPublicacion} onChange={cambiarCampo} />
         </label>
         <label>
           Precio
-          <input type="number" step="0.01" name="precio" value={formulario.precio} onChange={cambiarCampo} />
+          <input type="number" required step="0.01" name="precio" value={formulario.precio} onChange={cambiarCampo} />
         </label>
         <label className="casilla">
           <input type="checkbox" name="esPrimeraEdicion" checked={formulario.esPrimeraEdicion} onChange={cambiarCampo} />
