@@ -31,11 +31,15 @@ public void validarSitioWeb (String sitioWeb){
     }
 }
 
-public void validarActiva (Boolean activa){
+public void validarActivaTrue(Boolean activa){
  if (activa == null) {
     throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Por favor llenar el campo");
  }
 }
 
-
+public void validarActivaFalse(Boolean activa){
+ if (activa == null || activa.equals(false)) {
+    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Por favor modificar el campo");
+ }
+}
 }

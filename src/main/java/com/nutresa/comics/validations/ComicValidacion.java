@@ -21,7 +21,7 @@ public void validarNumeroEdicion(Integer numeroEdicion){
  }
 }
 
-public void validarFechaDePublicacion(LocalDate fechaPublicacion){
+public void validarFechaPublicacion(LocalDate fechaPublicacion){
     if (fechaPublicacion.isAfter(LocalDate.now())) {
        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Por favor colocar la fecha de hoy"); 
     }
@@ -33,10 +33,16 @@ public void validarPrecio (Double precio){
  }
 }
 
-public void validarprimeraEdicion(Boolean primeraEdicion){
+public void validarprimeraEdicionTrue(Boolean primeraEdicion){
  if (primeraEdicion == null) {
      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Por favor llenar el campo");
  }
+}
+
+public void validarPrimeraEdicionFalse(Boolean primeraEdicion){
+    if (primeraEdicion == null || primeraEdicion.equals(false)) {
+       throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La primera edicion debe ser modificada"); 
+    }
 }
 
 

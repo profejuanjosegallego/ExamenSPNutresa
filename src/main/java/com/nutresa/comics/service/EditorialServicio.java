@@ -25,7 +25,7 @@ this.validador.validarNombre(datos.getNombre());
 this.validador.validarPaisOrigen(datos.getPaisOrigen());
 this.validador.validarAnioFundacion(datos.getAnioFundacion());
 this.validador.validarSitioWeb(datos.getSitioWeb());
-this.validador.validarActiva(datos.getActiva());
+this.validador.validarActivaTrue(datos.getActiva());
 return this.repositorio.save(datos);
 }
 
@@ -38,6 +38,14 @@ if (!idBuscado.isPresent()) {
 }
 }
 
+public boolean validarSitioWeb(String sitioWeb) {
+    if (sitioWeb == null || sitioWeb.isBlank()) {
+        return false;
+    }
+    String regex = "^(https?://)[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}(/.*)?$";
+    return sitioWeb.matches(regex);
+}
+
 
 public Editorial modificar (UUID id, Editorial datos){
 Optional<Editorial> editorialBuscado = this.repositorio.findById(id);
@@ -48,13 +56,14 @@ if (!editorialBuscado.isPresent()) {
     
    this.validador.validarSitioWeb(datos.getSitioWeb());
    editorialEncontrado.setSitioWeb(datos.getSitioWeb());
-   this.validador.validarActiva(datos.getActiva());
+   this.validador.validarActivaFalse(datos.getActiva());
    editorialEncontrado.setActiva(datos.getActiva());
    this.validador.validarNombre(datos.getNombre());
    editorialEncontrado.setNombre(datos.getNombre());
     return this.repositorio.save(editorialEncontrado);
 }
 }
+
 
 
 public Boolean eliminar (UUID  id){

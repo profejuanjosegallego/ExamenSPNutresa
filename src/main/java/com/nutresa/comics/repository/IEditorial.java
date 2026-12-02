@@ -22,9 +22,6 @@ Optional<Editorial> findByAnioFundacion(Integer anioFundacion);
 
 Optional<Editorial> findBySitioWeb(String sitioWeb);
 
-List <Editorial> findByActivaFalse(Boolean activa);
-
-List<Editorial> findByActivaTrue(Boolean activa);
-
+List <Editorial> findByActiva(Boolean activa);
 
 }

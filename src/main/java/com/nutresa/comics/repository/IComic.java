@@ -17,15 +17,12 @@ Optional<Comic>findById(UUID id);
 
 Optional<Comic>findByTitulo (String titulo);
 
-Optional<Comic> findByNumeroDeEdicion(Integer numeroEdicion);
+List <Comic> findByNumeroEdicion(Integer numeroEdicion);
 
-Optional<Comic> findByFechaDePublicacion(LocalDate fechaPublicacion);
+Optional<Comic> findByFechaPublicacion(LocalDate fechaPublicacion);
 
 Optional<Comic> findByPrecio (Double precio);
 
-List<Comic> findByEsPrimeraEdicionTrue(Boolean esPrimeraEdicion);
-
-List<Comic> findByEsPrimeraEdicionFalse(Boolean esPrimeraEdicion);
-
+List<Comic> findByEsPrimeraEdicion(Boolean esPrimeraEdicion);
 
 }

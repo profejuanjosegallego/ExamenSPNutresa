@@ -24,9 +24,9 @@ private ComicValidacion validador;
 public Comic guardar (Comic datos){
 this.validador.validarTitulo(datos.getTitulo());
 this.validador.validarNumeroEdicion(datos.getNumeroEdicion());
-this.validador.validarFechaDePublicacion(datos.getFechaPublicacion());
+this.validador.validarFechaPublicacion(datos.getFechaPublicacion());
 this.validador.validarPrecio(datos.getPrecio());
-this.validador.validarprimeraEdicion(datos.getEsPrimeraEdicion());
+this.validador.validarprimeraEdicionTrue(datos.getEsPrimeraEdicion());
 return this.repositorio.save(datos);
 }
 
