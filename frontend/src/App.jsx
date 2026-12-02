@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { editorialService } from "./services/editorialService";
 import { comicService } from "./services/comicService";
 import { EditorialSection } from "./components/EditorialSection";
@@ -9,7 +9,7 @@ export function App() {
   const [editoriales, setEditoriales] = useState([]);
   const [comics, setComics] = useState([]);
 
-  const cargarDatos = async () => {
+  const cargarDatos = useCallback(async () => {
     try {
       const [listaEditoriales, listaComics] = await Promise.all([
         editorialService.listar(),
@@ -20,10 +20,22 @@ export function App() {
     } catch (error) {
       console.error("Error cargando datos:", error);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    cargarDatos();
+    let activo = true;
+    Promise.all([editorialService.listar(), comicService.listar()])
+      .then(([listaEditoriales, listaComics]) => {
+        if (activo) {
+          setEditoriales(listaEditoriales);
+          setComics(listaComics);
+        }
+      })
+      .catch((error) => console.error("Error cargando datos:", error));
+
+    return () => {
+      activo = false;
+    };
   }, []);
 
   return (

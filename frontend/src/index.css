@@ -25,6 +25,7 @@ header {
   background: white;
   cursor: pointer;
   border-radius: 6px;
+  color: #1f2937;
 }
 
 .tabs button.active {
