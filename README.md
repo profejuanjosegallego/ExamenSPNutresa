@@ -228,4 +228,7 @@ npm run dev
 - La base de datos H2 es **en memoria**: los datos se borran cada vez que reinicias la aplicación.
 
 ---
-
+**Datos del estudiante**
+-Santiago ocampo vargas
+-Veronica ciro
+-Deerly Hernandez Misas
