@@ -106,7 +106,7 @@ private UUID id;
 | GET    | `/api/editoriales/{id}`  | Buscar por id        | 200 / 404 |
 | POST   | `/api/editoriales`       | Crear                | 201 |
 | PUT    | `/api/editoriales/{id}`  | Actualizar           | 200 / 404 |
-| DELETE | `/api/editoriales/{id}`  | Eliminar             | 204 / 404 |
+| DELETE | `/api/editoriales/{id}`  | Eliminar             | 204 / 404  |
 | GET    | `/api/comics`            | Listar todos         | 200 |
 | GET    | `/api/comics/{id}`       | Buscar por id        | 200 / 404 |
 | POST   | `/api/comics`            | Crear (con su editorial) | 201 |
@@ -114,6 +114,8 @@ private UUID id;
 | DELETE | `/api/comics/{id}`       | Eliminar             | 204 / 404 |
 
 > `{id}` es un UUID, por ejemplo: `GET /api/editoriales/3f2b8c1e-9a4d-4e6b-8f1a-2c7d9e0b5a11`
+>
+
 
 Ejemplo de JSON para crear una editorial:
 
@@ -229,3 +231,7 @@ npm run dev
 
 ---
 
+## 🧑‍🎓 Datos del estudiante
+
+- **Nombre:** Miguel Samudio, Miguel Gomez, Julian Obando
+- **Link del repositorio:** https://github.com/OBANDO019/ExamenSPNutresa

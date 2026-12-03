@@ -1,0 +1,93 @@
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.error {
+  color: #b91c1c;
+  margin: 0 0 16px;
+}
+
+nav button,
+form button,
+td button {
+  border: 1px solid #1d4ed8;
+  border-radius: 4px;
+  background: white;
+  color: #1d4ed8;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+
+nav button.activo,
+form button[type='submit'] {
+  background: #1d4ed8;
+  color: white;
+}
+
+section {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(150px, 1fr));
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+form input,
+form select {
+  box-sizing: border-box;
+  min-height: 38px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  padding: 8px;
+}
+
+form label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tabla {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background: #edf2ff;
+}
+
+td button {
+  margin-right: 6px;
+}
+
+@media (max-width: 700px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+}
