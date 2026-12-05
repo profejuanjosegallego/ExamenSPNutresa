@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+/* Fuentes empaquetadas con el proyecto (no dependen de internet) */
+@import '@fontsource/bangers';
+@import '@fontsource-variable/archivo/wdth.css'; /* ejes: peso (wght) y ancho (wdth) */
+
+/*
+ * Tokens del sistema de diseño (Tailwind v4).
+ * Cada variable --color-* genera utilidades: bg-papel, text-tinta, border-tinta...
+ * Referente: Pop Art (Lichtenstein): tinta de imprenta sobre papel.
+ */
+@theme {
+  /* Color */
+  --color-papel: #fbf8f1; /* fondo: papel offset */
+  --color-tinta: #141414; /* texto y contornos */
+  --color-rojo-benday: #e3262e; /* acción principal */
+  --color-amarillo-pow: #ffd400; /* onomatopeyas, resaltados */
+  --color-cian-imprenta: #1d5fbf; /* acción secundaria, enlaces */
+  --color-rosa-trama: #f7b7a3; /* trama de puntos decorativa */
+
+  /* Tipografía */
+  --font-rotulo: 'Bangers', 'Impact', 'Arial Narrow', sans-serif;
+  --font-texto: 'Archivo Variable', 'Segoe UI', system-ui, sans-serif;
+
+  /* Escala tipográfica: 14 / 16 / 20 / 28 / 44 / 72 px */
+  --text-xs: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.75rem;
+  --text-3xl: 4.5rem;
+
+  /* Sombra dura de viñeta (sin desenfoque) */
+  --shadow-vineta: 6px 6px 0 0 var(--color-tinta);
+  --shadow-boton: 3px 3px 0 0 var(--color-tinta);
+}
+
+/* Estilos base de la página */
+@layer base {
+  body {
+    font-family: var(--font-texto);
+    color: var(--color-tinta);
+    background-color: var(--color-papel);
+    /* Trama de puntos Ben-Day muy suave sobre el papel */
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--color-rosa-trama) 55%, transparent) 1.2px,
+      transparent 1.6px
+    );
+    background-size: 14px 14px;
+  }
+
+  /* Quien pide reducir el movimiento ve todo quieto */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Foco de teclado siempre visible */
+  :focus-visible {
+    outline: 3px solid var(--color-cian-imprenta);
+    outline-offset: 2px;
+  }
+}
+
+/* Trama de puntos Ben-Day en tinta: se usa como clase "trama-tinta" */
+@utility trama-tinta {
+  background-image: radial-gradient(var(--color-tinta) 1.5px, transparent 2px);
+  background-size: 10px 10px;
+}
+
+/* Piezas reutilizables por las dos vistas */
+@layer components {
+  /* Campo de texto: contorno de tinta; al enfocarlo se "levanta" con sombra */
+  .entrada {
+    @apply w-full border-2 border-tinta bg-papel px-3 py-2 text-base font-normal transition-[box-shadow,background-color] duration-150 placeholder:text-tinta/50 focus:bg-white focus:shadow-boton;
+  }
+
+  /* Marco de la tabla: una gran viñeta (solo en pantallas medianas o más) */
+  .marco-tabla {
+    @apply md:border-3 md:border-tinta md:bg-white md:shadow-vineta;
+  }
+
+  .tabla-vinetas {
+    @apply w-full border-collapse text-left;
+  }
+
+  .tabla-vinetas th {
+    @apply bg-tinta px-4 py-3 font-rotulo text-lg font-normal tracking-wider text-papel;
+  }
+
+  .tabla-vinetas td {
+    @apply border-t-2 border-tinta px-4 py-3 align-middle;
+  }
+
+  .tabla-vinetas tbody tr {
+    @apply bg-white transition-colors duration-150 hover:bg-amarillo-pow/20;
+  }
+
+  /*
+   * Narrativa de scroll: cada fila se "imprime" (sube, se endereza y aparece)
+   * mientras entra a la pantalla. animation-timeline: view() liga el avance
+   * de la animación al scroll, sin JavaScript. Solo si el navegador lo
+   * soporta y el usuario no pidió reducir el movimiento.
+   */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tabla-vinetas tbody tr {
+        animation: imprimir-vineta linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+
+  /*
+   * En celular la tabla se convierte en una pila de viñetas: cada fila es
+   * una tarjeta y cada celda muestra su título con data-label.
+   */
+  @media (width < 48rem) {
+    .tabla-vinetas,
+    .tabla-vinetas tbody,
+    .tabla-vinetas tr,
+    .tabla-vinetas td {
+      display: block;
+    }
+
+    .tabla-vinetas thead {
+      @apply sr-only;
+    }
+
+    .tabla-vinetas tbody tr {
+      @apply mb-5 border-3 border-tinta shadow-boton;
+    }
+
+    .tabla-vinetas td {
+      @apply flex items-center justify-between gap-4 border-t border-dashed border-tinta/40 py-2.5 text-right;
+    }
+
+    .tabla-vinetas td:first-child {
+      @apply border-t-0;
+    }
+
+    .tabla-vinetas td::before {
+      content: attr(data-label);
+      @apply text-left text-xs font-bold tracking-wide text-tinta/70;
+    }
+  }
+}
+
+@keyframes imprimir-vineta {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(-1.5deg) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
