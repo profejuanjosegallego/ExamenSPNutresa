@@ -1,0 +1,170 @@
+.app {
+  min-height: 100vh;
+  background: #f5f7fb;
+  color: #1f2937;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  background: #172554;
+  color: white;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+nav button,
+.formulario button,
+td button {
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 14px;
+  cursor: pointer;
+  background: #e5e7eb;
+  color: #111827;
+}
+
+nav button {
+  background: #334155;
+  color: white;
+}
+
+nav button.activo {
+  background: #facc15;
+  color: #172554;
+  font-weight: 700;
+}
+
+.seccion {
+  max-width: 1180px;
+  margin: 24px auto;
+  padding: 0 20px 40px;
+}
+
+.seccion h2 {
+  margin: 22px 0 12px;
+  color: #172554;
+}
+
+.mensaje {
+  max-width: 1140px;
+  margin: 16px auto 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(160px, 1fr));
+  gap: 12px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.formulario input,
+.formulario select {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: white;
+  color: #111827;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.formulario button {
+  background: #2563eb;
+  color: white;
+}
+
+.formulario button.secundario {
+  background: #64748b;
+}
+
+.formulario button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.editorial-vacia {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #475569;
+}
+
+.editorial-vacia button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1d4ed8;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 11px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+th {
+  background: #eef2ff;
+  color: #312e81;
+}
+
+td button {
+  margin-right: 6px;
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+td button.peligro {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+@media (max-width: 800px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+}
